@@ -719,12 +719,31 @@ lezend getest via de cloud-relay.
 - Op .106 staat thuis een tweede Athom-apparaat (MAC `90:13:da:77:47:ce`). Wat
   dat is, is niet uitgezocht.
 
+### Toch geïnstalleerd: v0.7.1 staat op de Pro
+
+- **LAN:** Tarik zette als administrator een vaste ARP-regel voor .130.
+  Daarna werkten ping en HTTP meteen. De opdracht staat in CLAUDE.md onder
+  "Twee Homeys".
+- **Installeren:**
+  - De eerste poging met `npx homey` (uit de npx-cache: CLI 4.4.0) gaf
+    "× Missing File". Die melding kwam van de Homey (firmware 13.6.0).
+  - `npx -y homey@4.6.4 app install` lukte direct daarna.
+- **Gecontroleerd via de lokale API:**
+  - FlowMind 0.7.1 draait (`devkit_install`) en gebruikt 73 MB.
+  - De Pro heeft 520 van de 1896 MB vrij.
+  - De Homey-sleutel, het webterminal-token, 7 flow-backups en 1 memory zijn
+    bewaard gebleven.
+- **Er staat thuis geen AI-sleutel.**
+  - Er zijn geen provider- en modelinstelling, dus geldt de default
+    (Anthropic).
+  - Een chat geeft daardoor "No API key" totdat Tarik een sleutel invult.
+
 **Volgende sessie:**
 - alle flows thuis samen met Tarik nalopen. Neem daarin mee:
   - de stille sensoren en de knop uit sessie 13;
   - de oude schakelaar-id's in "Alarm activeren";
   - de referentielijst.
-- v0.7.1 installeren zodra de Deco de Homey doorlaat.
+- daarna test 7 (Insights via de chat), zodra er thuis een AI-sleutel staat.
 
 ---
 

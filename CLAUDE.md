@@ -31,6 +31,12 @@ hot-reload**: na elke codewijziging het proces stoppen en opnieuw starten.
 Eerste keer: `npx homey select --name "Homey Pro van Tarik"` (de CLI vraagt
 anders interactief, wat in een agent-sessie vastloopt).
 
+Gebruik bij installeren een recente CLI: `npx -y homey@latest app install`.
+Een kale `npx homey` pakte op 2026-12-13 een oude kopie uit de npx-cache
+(4.4.0). Die liep op de Pro (firmware 13.6.0) vast op "× Missing File", een
+melding van de Homey zelf. Direct daarna installeerde 4.6.4 hetzelfde pakket
+zonder problemen. Dat is één keer geprobeerd, dus nog niet hard bewezen.
+
 Er zijn geen unit tests; verifieer met `node --check <file>`, de validate
 hierboven, en waar mogelijk een echte API-call. Zonder key werkt geen enkele
 provider meer, dus voor een echte chat is een key nodig. Op kantoor staat
@@ -128,13 +134,20 @@ lib/
 - **Apps installeren via de cloud-relay kan niet.** `POST /api/manager/devkit/`
   (wat `homey app install` doet) geeft via `connect.athom.com` een 400. App
   Store-apps installeren met `apps.installFromAppStore` werkt wel.
-- **Thuis ziet de pc de Homey niet op het LAN** (2026-10-03): de router is
-  bereikbaar, de MAC van de Homey verschijnt niet in ARP, en dat terwijl ze
-  allebei op SSID "PolatinosTP" zitten (Deco M9 Plus-mesh, achter een tweede
-  router 192.168.1.1). Vermoedelijk apparaatisolatie in de Deco-app; de
-  webinterface toont alleen Status en Systeem. Mogelijk ooit bewust aangezet.
-  Installeren thuis vraagt dus eerst een netwerkkabel of een tijdelijke
-  uitzondering.
+- **Thuis krijgt de pc geen ARP-antwoord van de Homey Pro** (sinds ±oktober
+  2026; in juli werkte het LAN nog).
+  - Beide zitten op "PolatinosTP": een Deco M9 Plus-mesh, achter een tweede
+    router (192.168.1.1).
+  - De pc bereikt ±35 andere apparaten thuis. De Homey vindt hij ook niet via
+    mDNS (`homey-<id>.local`).
+  - Kent de pc het MAC-adres zelf, dan werkt alles wel: ping, HTTP en
+    `homey app install`, bewezen op 2026-12-13.
+  - Oplossing: een vaste ARP-regel, als administrator:
+    `netsh interface ipv4 add neighbors interface=4 address=192.168.68.130 neighbor=90-13-da-ab-26-a2`.
+    Interface 4 is de wifi van deze pc. De regel blijft na een herstart
+    staan, maar klopt alleen zolang de Homey .130 houdt.
+  - Waarom de ARP-vraag niet aankomt of niet beantwoord wordt, is niet
+    bekend.
 - **Cloud-apps nooit met Tariks hoofdaccount op een Homey** (2026-10-07). Dat
   account ziet thuis én kantoor. Op kantoor koppelde het daardoor de Eufy-camera
   "Entree" van thuis (twee camera's met dezelfde naam), en via SwitchBot zou
