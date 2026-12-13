@@ -743,7 +743,22 @@ lezend getest via de cloud-relay.
   - de stille sensoren en de knop uit sessie 13;
   - de oude schakelaar-id's in "Alarm activeren";
   - de referentielijst.
-- daarna test 7 (Insights via de chat), zodra er thuis een AI-sleutel staat.
+
+### Chat thuis werkt, test 7 geslaagd
+
+Tarik maakte een eigen Anthropic-sleutel aan voor de thuis-Homey en vulde die
+zelf in. Daarna stuurde ik twee leesvragen via de webterminal. Elk antwoord is
+gecontroleerd tegen de API.
+- **Apparaten en zones** (5 s, `claude-opus-5-5`): "110 apparaten in 21
+  zones". Klopt.
+- **Test 7, Insights via de chat** (10 s): de temperatuur in de woonkamer over
+  het afgelopen uur.
+  - Het model vond twee sensoren: de Thermostaat (23,2–23,8 °C) en de
+    aanwezigheidssensor (25,2–27,0 °C).
+  - Het noemde het doel van de thermostaat (24,5 °C) en zei eerlijk dat het
+    alleen een steekproef van de meetpunten had bekeken.
+  - Alle waarden kloppen met de 720 punten in Insights.
+- Het zoeken op apparaat en zone uit v0.7.1 werkt dus ook in een echte chat.
 
 ---
 

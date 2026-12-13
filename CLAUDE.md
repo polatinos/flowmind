@@ -320,8 +320,7 @@ die daaruit volgden:
   uit, staat nu weer aan", anders twijfelt de gebruiker.
 
 **Openstaande tests:** 6 (`ai_do`/`ai_ask` flow-kaarten, risico: flow-timeout
-bij `maxSteps: 6`), 7 (Insights via de chat; de tools zelf zijn in v0.7.1
-tegen de thuis-API getest), 8 (Moods — `moods.setMood` nooit live
+bij `maxSteps: 6`), 8 (Moods — `moods.setMood` nooit live
 getest), `check_flows` via de chat thuis (de logica van v0.7.0 is wel tegen de
 echte thuisdata gedraaid en vond verdwenen en onbereikbare apparaten; thuis
 draait nog v0.5.4), de
