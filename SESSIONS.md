@@ -843,3 +843,32 @@ zijn alle drie begrensd.
 
 Werkwijze bij bevindingen/fixes: versie bumpen (app.json + package.json),
 valideren, committen; pushen alleen na toestemming.
+
+### Flowreview thuis gestart: slotflows omgezet
+
+- **Stand op 2026-12-13:**
+  - 45 flows (18 standaard, 27 advanced), waarvan 31 aan.
+  - Een volledige `check_flows` zonder limiet vond 80 problemen.
+  - Sinds de referentielijst van 1 oktober:
+    - Eufy werkt weer: alle 6 apparaten.
+    - Opnieuw gekoppeld en dus met een nieuw id: het voordeurslot (nu de
+      SwitchBot "Voordeur slot"), de LG-tv ("TV Woonkamer") en de
+      Eufy-deurbel.
+    - "Slaap modus" staat nu uit.
+    - De drie alarmflows staan nog steeds uit.
+- **Omgezet** (met OK van Tarik; back-up in
+  `private/backups/slotflows-2026-12-13.json`):
+  - "Deur vergrendelen Trigger" (actie Slot) en "Alarm pauzeren deur trigger"
+    (trigger Ontgrendeld) wijzen nu naar "Voordeur slot". Daarna vond
+    `check_flows` in deze twee flows niets meer.
+  - Niet getest met de deur zelf.
+  - In de praktijk verandert er nu niets. "Alarmpauze 10 min – Nacht Entree"
+    doet het slot pas tussen 00:00 en 05:59 weer dicht, en alleen als de
+    variabele "Alarm actief" waar is. Die staat nu op nee.
+- **Nog te doen in de review:**
+  - de tv en de deurbel in "TV Pauze/Deurbel", "Ontspanning aan" en
+    "Thuiskomst";
+  - de 7 oude lampen;
+  - de stille Zigbee-sensoren;
+  - het alarm (bewust uit?) en SOS;
+  - de logica-punten R3–R17 en het opruimen.
