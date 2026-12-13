@@ -245,10 +245,16 @@ lib/
   Zo bleek een vastgelopen Govee-app (die nog "draaide") te herkennen.
 - **`insights.getLogEntries` wil het volledige log-id** als `id`, zoals
   `homey:device:<id>:onoff`. Met het korte `ownerId` (`onoff`) geeft hij "Not
-  Found: LogLocal with ID onoff". Bij boolean-logs kwamen met elke
-  `resolution` gewoon de laatste 50 wijzigingen terug (2026-12-13). De
-  toolbeschrijving van `get_insights_entries` noemt nog het korte id: dat
-  hoort bij test 7.
+  Found: LogLocal with ID onoff", ook als de `uri` klopt. Bij alle 375 logs
+  thuis gold id = `ownerUri:ownerId`.
+- **Bij aan/uit-logs negeert Homey `resolution`.** Je krijgt de laatste 50
+  wijzigingen, hoe oud ook, zelfs bij `lastHour`. Getal-logs respecteren hem
+  wel. Een onbekende waarde geeft "Invalid Resolution".
+- Sinds v0.7.1 geeft `list_insights_logs` het volledige id plus apparaat en
+  zone. Een log-titel is alleen de meting ("Temperatuur"), dus zoeken op
+  "woonkamer temperatuur" kon eerder nooit lukken. `get_insights_entries`
+  zet de oude vorm (`uri` + kort id) om en geeft bij aan/uit-logs een `note`
+  mee.
 
 ### Modellen sturen verkeerde typen mee
 - `control_device.value` kan geen vast type hebben (boolean voor onoff, getal
@@ -301,7 +307,8 @@ die daaruit volgden:
   uit, staat nu weer aan", anders twijfelt de gebruiker.
 
 **Openstaande tests:** 6 (`ai_do`/`ai_ask` flow-kaarten, risico: flow-timeout
-bij `maxSteps: 6`), 7 (Insights), 8 (Moods — `moods.setMood` nooit live
+bij `maxSteps: 6`), 7 (Insights via de chat; de tools zelf zijn in v0.7.1
+tegen de thuis-API getest), 8 (Moods — `moods.setMood` nooit live
 getest), `check_flows` via de chat thuis (de logica van v0.7.0 is wel tegen de
 echte thuisdata gedraaid en vond verdwenen en onbereikbare apparaten; thuis
 draait nog v0.5.4), de
