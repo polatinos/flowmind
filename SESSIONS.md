@@ -566,6 +566,82 @@ volgen (blijft het rond de 650-700 MB?) en de Zigbee-check in `check_flows`.
 
 ---
 
+## Sessie 13 — 2026-12-13 — eettafel-schakelaar thuis, Zigbee-check (v0.7.1)
+
+### Thuis: eettafel-schakelaar van het netwerk
+
+Alles alleen lezend, via de cloud-relay.
+
+- **Symptoom (Tarik):** de Aqara-schakelaar boven de eettafel knippert rood. De
+  lampen branden, maar zijn op afstand niet te bedienen. "Weer": het is
+  eerder gebeurd.
+- **Apparaat:** een Aqara H1 dubbele wipschakelaar zonder nul
+  (`lumi.switch.l2aeu1`, eindapparaat, IEEE `54:ef:44:10:00:bf:65:97`).
+  - Op die schakelaar zitten twee Homey-apparaten: "Boven bank licht switch" en
+    het subapparaat "Boven eettafel licht switch".
+  - Er hangen geen flows aan. De eettafel-lampen zijn drie Innr RF 271 T (in de
+    zone "zzz Dubbel"), samen in de groep "📎 eettafel lampen".
+- **Wat Homey zag:**
+  - Zigbee draaide gewoon, met 38 nodes.
+  - De schakelaar is het laatst gezien om **15:50**: "Boven bank" ging om
+    15:48 aan en uit. Daarna was het stil, terwijl Homey hem nog
+    "beschikbaar" noemde.
+  - Het eettafel-relais stond in Homey al sinds 12-12 12:33 op "uit", terwijl
+    de lampen brandden. De status liep dus al achter.
+- **Vermoeden, niet bewezen:**
+  - Homey bereikte de schakelaar via twee Innr GU10's (`RS 232 C`, nwk 467 en
+    20899). Aqara-eindapparaten staan erom bekend dat ze slecht overweg
+    kunnen met routers van andere merken.
+  - Daarnaast zijn de lampen boven eettafel en bank zelf routers. Deze
+    schakelaar zet ze stroomloos.
+- **Advies aan Tarik:** opnieuw koppelen. Structureel zijn er twee
+  mogelijkheden:
+  - een Aqara-router in de buurt;
+  - de relais aan laten staan en de lampen via Zigbee schakelen
+    (ontkoppelde modus).
+  Er is nog niets besloten.
+- **Bijvangst:**
+  - De Eufy-app thuis staat op **137 crashes** (49 op 2026-10-07), dus het
+    loskoppelen van kantoor heeft dat niet opgelost.
+  - "Zolderlamp1" (Innr, niet in flows) is al 475 dagen niet gezien.
+
+### v0.7.1: `check_flows` kijkt naar Zigbee
+
+- Nieuw:
+  - `device_silent`: een Zigbee-apparaat dat ≥ 24 uur niets stuurde, of dat het
+    netwerk niet meer kent.
+  - `zigbee`: het netwerk ligt plat. Dat wordt één keer gemeld, met de
+    getroffen ingeschakelde flows.
+- Getest tegen de echte thuisdata, met de echte `checkFlows`:
+  - Alle zes flows met een stil apparaat werden gevonden, 8 kaarten. Het gaat
+    om "Deur- en Raamsensor" en "Sensor schuifdeur" (474 dagen) en "Knop
+    zolder lichten" (246 dagen).
+  - Die zitten in "Thuiskomst Auto Nieuw" (19 van 28 kaarten draaien niet),
+    "TV Pauze/Deurbel", "Uit huis", "Start&Stop Kantoor Thuis", "Zolderlichten
+    Aan & Uit" en het uitgeschakelde "Alarm activeren".
+- Daarnaast nagespeeld met een nep-`zigbee.getState`:
+  - het netwerk plat, in de vorm van kantoor op 2026-10-20;
+  - een fout als object;
+  - Missing Scopes;
+  - een time-out (5 s, de hele check duurt dan ~9,7 s);
+  - een node die ontbreekt;
+  - een onbekende nodelijst;
+  - een Homey zonder Zigbee.
+  Alles slaagde, en de netwerksleutel komt niet in de uitvoer.
+- Thuis telt de volledige run 78 tot 90 problemen. Het verschil komt door de
+  Eufy-app, die tijdens de test crashte en herstartte. Ongecapt is een
+  volledige run gelijk aan alle runs per flow samen.
+- Gevonden, nog niet gefixt: `get_insights_entries` laat het model het korte
+  log-id sturen, en daarop geeft Homey Not Found (zie CLAUDE.md, test 7).
+
+**Volgende sessie:**
+- de Insights-tool repareren;
+- kijken of de eettafel-schakelaar na het opnieuw koppelen blijft hangen;
+- v0.7.1 thuis installeren zodra de pc de Homey op het LAN ziet;
+- verder zie sessie 11.
+
+---
+
 ## Bijlage — testgeschiedenis en openstaande security-punten
 
 Verplaatst uit `CLAUDE.md` op 2026-08-08. CLAUDE.md houdt de blijvende lessen,
