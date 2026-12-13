@@ -664,6 +664,40 @@ voordat ze naar een model gaan en het herstellen van de Insights-tool.
 
 ---
 
+## Sessie 15 — 2026-12-13, avond — Insights-tool gerepareerd (v0.7.1)
+
+Vervolg op sessie 13, op Tariks verzoek vóór het pushen. Alles is alleen
+lezend getest via de cloud-relay.
+
+- **Wat Homey accepteert:**
+  - `getLogEntries` werkt alleen met het volledige log-id. Of `uri` wordt
+    meegestuurd, en in welke vorm, maakt niet uit.
+  - Bij aan/uit-logs negeert Homey `resolution` en geeft hij de laatste 50
+    wijzigingen. Getal-logs volgen `resolution` wel (bijvoorbeeld `lastHour`
+    720 punten, `last7Days` 168).
+- **Tweede probleem:** zoeken op apparaat of ruimte kon niet. De lijst gaf
+  alleen id, log-uri en titel, en de titel is enkel de meting.
+- **Gerepareerd:**
+  - `list_insights_logs` geeft nu het volledige id, plus apparaat en zone.
+    Zoeken werkt per woord over al die velden.
+  - `get_insights_entries` vraagt alleen nog `id`. De oude vorm
+    (`uri` + kort id, ook met `homey:log:`) wordt omgezet.
+  - Een onbekend id of een kort id zonder uri geeft een duidelijke fout.
+  - Aan/uit-logs krijgen een `note` met de periode die ze echt beslaan.
+  - De systemprompt en de toolbeschrijvingen zijn bijgewerkt.
+- **Getest via `executeTool`:**
+  - zoeken op "eettafel" en op "woonkamer temperatuur";
+  - een getal-log met `last24Hours` en `lastHour` (sampling);
+  - een aan/uit-log met de nieuwe vorm en met beide oude vormen;
+  - vier foute invoeren;
+  - het geheugenlog van de Aqara-app.
+  Alles slaagde, en de validatie voor publicatie slaagt.
+- **Nog open:**
+  - test 7 via een echte chat;
+  - het afschermen van geheimen in flowgegevens (sessie 14).
+
+---
+
 ## Bijlage — testgeschiedenis en openstaande security-punten
 
 Verplaatst uit `CLAUDE.md` op 2026-08-08. CLAUDE.md houdt de blijvende lessen,
