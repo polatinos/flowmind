@@ -922,3 +922,17 @@ uitgezocht maar nog niet toegepast.
 - **Gat in FlowMind:** `check_flows` controleert geen droptokens. De
   lux-checks op de verwijderde sensor `4e3f3512` in "Ontspanning uit",
   "Thuiskomst" en "Gaming" zag hij daardoor niet.
+
+### Eettafelknop: draadloze stand geprobeerd en teruggezet
+
+- **Proef 1 (gewone stand):** Homey krijgt elke knopdruk door als trigger
+  "[knop] is [1x/2x ingedrukt]". Rechts = eettafel, links = bank.
+- **Proef 2 (eettafelknop op draadloos, `switch_operation_mode_S2: false`):**
+  de stroom bleef aan en de knopdruk kwam toch door.
+- **Daarna** een flow gemaakt: knop → groep "📎 eettafel lampen" aan/uit. Dat
+  werkte, maar dan gaan de lampen uit via Zigbee en houden ze stroom. **Tarik
+  wil dat de knop de stroom schakelt.** Alles teruggezet: S2 en `save_state`
+  weer op de oude waarde (`true`, `false`), testflow en flow "Eettafel knop"
+  verwijderd.
+- Het Zigbee-risico blijft daarmee bestaan: lampen die met de knop uit gaan,
+  vallen weg als router. De schakelaar zelf praat nu rechtstreeks met Homey.
