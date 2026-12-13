@@ -696,6 +696,36 @@ lezend getest via de cloud-relay.
   - test 7 via een echte chat;
   - het afschermen van geheimen in flowgegevens (sessie 14).
 
+### Daarna, thuis: schakelaar opnieuw gekoppeld, installeren lukte niet
+
+- **De schakelaar:**
+  - Opnieuw koppelen lukte eerst niet. Tarik heeft hem daarom verwijderd en
+    opnieuw toegevoegd.
+  - Nieuwe id's: "Boven bank licht switch" `8cc5fcff…` en "Boven eettafel licht
+    switch " `93a32f10…`. Achter die tweede naam staat een spatie.
+  - De Zigbee-route loopt nu rechtstreeks naar Homey, en niet meer via de twee
+    Innr GU10's.
+  - Tijdens het koppelen mislukten 22 van de 48 zendpogingen. Daarna was er
+    3 min geen verkeer. Blijven volgen.
+- **"Alarm activeren"** (staat uit) wijst nog naar de oude id's. Op verzoek van
+  Tarik niet aangepast: hij wil eerst alle flows samen nalopen, deze
+  inbegrepen. Back-up: `private/backups/alarm-activeren-2026-12-13.json`.
+- **v0.7.1 staat nog niet op de Pro.**
+  - Tarik was thuis, maar de pc (.117, PolatinosTP) kreeg geen ARP-antwoord van
+    de Homey (.130, zelfde SSID, 5 GHz).
+  - Bijna alle andere LAN-apparaten antwoorden wel. Het ligt dus niet aan
+    algemene isolatie: de Deco houdt dit ene apparaat apart.
+  - Het nakijken in de Deco-app is nog niet gebeurd.
+- Op .106 staat thuis een tweede Athom-apparaat (MAC `90:13:da:77:47:ce`). Wat
+  dat is, is niet uitgezocht.
+
+**Volgende sessie:**
+- alle flows thuis samen met Tarik nalopen. Neem daarin mee:
+  - de stille sensoren en de knop uit sessie 13;
+  - de oude schakelaar-id's in "Alarm activeren";
+  - de referentielijst.
+- v0.7.1 installeren zodra de Deco de Homey doorlaat.
+
 ---
 
 ## Bijlage — testgeschiedenis en openstaande security-punten
