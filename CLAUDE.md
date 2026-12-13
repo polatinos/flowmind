@@ -243,6 +243,12 @@ lib/
 - Om één flowkaart los te testen werken `api.flow.runFlowCardAction` en
   `runFlowCardCondition`. Die geven de echte fout of time-out van de app terug.
   Zo bleek een vastgelopen Govee-app (die nog "draaide") te herkennen.
+- **`insights.getLogEntries` wil het volledige log-id** als `id`, zoals
+  `homey:device:<id>:onoff`. Met het korte `ownerId` (`onoff`) geeft hij "Not
+  Found: LogLocal with ID onoff". Bij boolean-logs kwamen met elke
+  `resolution` gewoon de laatste 50 wijzigingen terug (2026-12-13). De
+  toolbeschrijving van `get_insights_entries` noemt nog het korte id: dat
+  hoort bij test 7.
 
 ### Modellen sturen verkeerde typen mee
 - `control_device.value` kan geen vast type hebben (boolean voor onoff, getal
@@ -358,6 +364,28 @@ App Store wordt nagedacht.
 - Gevonden bij de eerste run thuis: "NestMini3262" in "Alarm activeren" wordt
   niet meer aangeboden, en de Tuya-app thuis kan zijn scènes niet ophalen
   ("Could not retrieve Tuya scenes").
+
+### `check_flows` kijkt naar Zigbee (v0.7.1)
+- **Homey noemt een Zigbee-apparaat "beschikbaar", hoe dood het ook is.** Dat
+  geldt als het hele netwerk plat ligt (kantoor 2026-10-20) en als het
+  apparaat al maanden niets stuurt. Thuis zaten twee deursensoren en een knop
+  8 tot 15 maanden stil, in vijf actieve flows.
+- De waarheid staat in `api.zigbee.getState()`: `zigbee_ready` voor het
+  netwerk en `nodes[ieee].lastSeen` per apparaat. Een apparaat vind je via
+  `settings.zb_ieee_address`. Subapparaten (een dubbele schakelaar) delen één
+  IEEE-adres.
+- **De ruwe state bevat `controllerState.networkKey`.** Geef hem nooit door aan
+  het model. `_zigbeeHealth` haalt er alleen ready, de huidige stap en de fout
+  uit.
+- De grens voor `device_silent` is 24 uur. Thuis had elke levende node binnen
+  2,4 uur iets gestuurd. Een apparaat dat net is weggevallen vangt hij dus
+  niet: de eettafel-schakelaar (2026-12-13, knipperde rood) was pas een uur
+  stil, en sommige eindapparaten zijn normaal ook zo lang stil.
+- Ligt het netwerk plat, dan meldt hij dat één keer (`zigbee`, met de
+  getroffen ingeschakelde flows) en slaat hij de stilte per apparaat over: de
+  nodelijst is dan leeg.
+- `getState` vraagt `homey.system.readonly`. Kan hij hem niet lezen, dan
+  staat dat in `warning`, net als bij de app-check.
 
 ### `.homeyignore` houdt notities en privédata uit het app-pakket
 - Sinds 2026-10-03 houdt `.homeyignore` `private/`, `docs/`, `CLAUDE.md`,
