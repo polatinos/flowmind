@@ -642,6 +642,28 @@ Alles alleen lezend, via de cloud-relay.
 
 ---
 
+## Sessie 14 — 2026-12-13 — project doorgenomen en lokaal gecontroleerd
+
+De geschiedenis en de documentatie vergeleken met v0.7.1. Beide Homeys en de
+appcode zijn ongemoeid gelaten. Alle proeven draaiden lokaal met testdata.
+
+- De 12 JavaScript-bestanden en de scripts in beide chatpagina's kwamen door
+  de syntaxcontrole. De 24 tools, 6 API-routes en 66 vertaalsleutels per taal
+  kwamen overeen met hun implementatie of tegenhanger.
+- `check_flows` herkende een uitgevallen Zigbee-netwerk en een apparaat dat
+  24 uur stil was. Na één uur stilte gaf het nog geen melding.
+- Insights uit sessie 13 nagelopen met de geïnstalleerde client (3.17.3).
+  Bij het korte ID `onoff` maakt die ook de URI `onoff`, zelfs als FlowMind
+  de juiste URI meegeeft. Het volledige log-ID leverde de juiste URI op.
+- Bij een gesimuleerde Anthropic-chat kwam een fictief webhooktoken uit
+  `get_flow` ongewijzigd in het volgende verzoek terecht. De HTTP-client was
+  vervangen door een testfunctie. Er is geen verzoek verstuurd.
+
+Open voor vervolgwerk zijn het afschermen van geheimen in flowgegevens
+voordat ze naar een model gaan en het herstellen van de Insights-tool.
+
+---
+
 ## Bijlage — testgeschiedenis en openstaande security-punten
 
 Verplaatst uit `CLAUDE.md` op 2026-08-08. CLAUDE.md houdt de blijvende lessen,
