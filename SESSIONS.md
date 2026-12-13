@@ -894,3 +894,31 @@ valideren, committen; pushen alleen na toestemming.
   - in "TV Pauze/Deurbel" 4 van de 27.
 - Niet getest met de tv of de deurbel zelf.
 - In "Alarm activeren" en "Slaap modus" (beide uit) zit de oude tv nog.
+
+### Zigbee: waarom de eettafelschakelaar wegvalt (vermoeden)
+
+Tarik wilde verder met Zigbee. De flows komen later; de vervangers voor de
+oude lampen (sensor `4e3f3512`, groep `ce5aaeb7`, Govee `43c47703`) zijn
+uitgezocht maar nog niet toegepast.
+
+- **De schakelaar om ±21:15:**
+  - 2 minuten eerder nog gezien, rechtstreeks verbonden met Homey.
+  - Sinds het koppelen 6 nieuwe zendpogingen, alle 6 gelukt. De 22 fouten
+    zijn van tijdens het koppelen.
+- **Vermoedelijke oorzaak, niet bewezen:**
+  - De Innr-lampen boven de eettafel en de bank (RF 271 T) zijn
+    Zigbee-routers, maar krijgen hun stroom via de relais van deze
+    schakelaar.
+  - Gaan ze uit via de knop, dan verdwijnen die routers.
+  - Nu lopen 6 apparaten via de eettafellampen: de Aanwezigheidssensor
+    woonkamer, de schakelaars van achtertuin, badkamer en kinderkamer, de
+    Ganglichten boven knop en de Naomi oplader.
+  - "Lamp boven bank" (relais uit) is al 4 uur stil.
+  - Mogelijke tweede factor: een schakelaar zonder nul heeft weinig
+    belasting aan slimme lampen.
+- **Instelling** `switch_operation_mode_S1/S2` (staat op `true`, de relais
+  wordt aangestuurd). Op `false` wordt het een draadloze schakelaar. Daarmee
+  kunnen de lampen altijd stroom houden. Nog niets veranderd.
+- **Gat in FlowMind:** `check_flows` controleert geen droptokens. De
+  lux-checks op de verwijderde sensor `4e3f3512` in "Ontspanning uit",
+  "Thuiskomst" en "Gaming" zag hij daardoor niet.
