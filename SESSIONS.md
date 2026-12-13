@@ -872,3 +872,25 @@ valideren, committen; pushen alleen na toestemming.
   - de stille Zigbee-sensoren;
   - het alarm (bewust uit?) en SOS;
   - de logica-punten R3–R17 en het opruimen.
+
+**Tv en deurbel omgezet** (met OK van Tarik; back-up in
+`private/backups/tv-deurbel-flows-2026-12-13.json`):
+- De oude LG-tv is vervangen door "TV Woonkamer":
+  - "TV Pauze/Deurbel": 9 kaarten.
+  - "Ontspanning aan": 4 kaarten.
+  - "Thuiskomst Auto Nieuw": 1 kaart.
+  - De keuzes voor app en ingang zijn opnieuw opgehaald bij de nieuwe tv,
+    allemaal gevonden (ingang HDMI_2 heet nu "Chromecast woo").
+- De oude deurbel is vervangen door de Eufy "Doorbell", met trigger
+  "Deurbel Ingedrukt" (`trigger_NTFY_PRESS_DOORBELL`).
+  - Eerst stond de Eufy-app gecrasht, zonder flowkaarten.
+  - Een paar minuten later draaide hij weer, en toen bestond de kaart.
+- **De Eufy-app crasht vaak:** de teller ging vandaag van 137 naar 146. Zolang
+  hij gecrasht is, werkt "Deurbel Ingedrukt" niet.
+- Na het omzetten vond `check_flows` 63 problemen (eerst 80). In deze drie
+  flows zijn alleen nog de oude lampen over, plus de stille "Deur- en
+  Raamsensor":
+  - in "Thuiskomst" draaien daardoor 19 van de 28 kaarten niet;
+  - in "TV Pauze/Deurbel" 4 van de 27.
+- Niet getest met de tv of de deurbel zelf.
+- In "Alarm activeren" en "Slaap modus" (beide uit) zit de oude tv nog.
